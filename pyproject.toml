@@ -104,3 +104,8 @@ max-line-length = 120
 
 [tool.pylint.BASIC]
 good-names = ["i", "j", "k", "ex", "Run", "_", "db"]
+
+[tool.pytest.ini_options]
+markers = ["network: hits live network / Telegram; excluded by default (run with -m network)"]
+addopts = "-m 'not network'"
+asyncio_default_fixture_loop_scope = "function"

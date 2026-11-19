@@ -5,7 +5,7 @@ Real parsing integration tests.
 Использует TEST_DB_PATH чтобы не трогать основную БД.
 
 Run:
-    pytest tests/test_real_parsing.py -v -s
+    pytest tests/test_real_parsing.py -v -s -m network
 """
 
 import asyncio
@@ -20,10 +20,13 @@ from src.storage import game_keys
 from src.storage.sqlite_storage import SQLiteStorage
 
 
-pytestmark = pytest.mark.skipif(
-    not settings.TEST_CHANNEL_ID,
-    reason="TEST_CHANNEL_ID not set in .env",
-)
+pytestmark = [
+    pytest.mark.network,
+    pytest.mark.skipif(
+        not settings.TEST_CHANNEL_ID,
+        reason="TEST_CHANNEL_ID not set in .env",
+    ),
+]
 
 MAX_POSTS_PER_PARSER = 3  # сколько постов отправить с каждого источника
 
